@@ -618,7 +618,47 @@ body.loaded .hero .anim{
 }
 .field input::placeholder,.field textarea::placeholder{color:var(--gray-2)}
 .field input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.7)}
-.book-form .btn{width:100%;margin-top:28px}
+.book-form form > .btn{width:100%;margin-top:28px}
+.booking-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;
+}
+.booking-actions .btn{
+  width:100%;padding:14px 18px;margin:0;
+  text-decoration:none;
+}
+.booking-actions .btn span svg{
+  width:18px;height:18px;fill:currentColor;
+}
+.booking-actions .btn-call{
+  border-color:var(--white);color:var(--white);
+}
+.booking-actions .btn-call::before{background:var(--white)}
+.booking-actions .btn-whatsapp{
+  border-color:#25d366;color:#25d366;
+}
+.booking-actions .btn-whatsapp::before{background:#25d366}
+.booking-actions .btn-whatsapp:hover{color:#0a0a0b}
+
+/* ============ FLOATING CONTACT ACTIONS ============ */
+.floating-actions{
+  position:fixed;right:22px;bottom:22px;z-index:950;
+  display:flex;flex-direction:column;gap:10px;
+}
+.floating-action{
+  min-width:132px;height:50px;padding:0 16px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:999px;font-size:.72rem;font-weight:700;
+  letter-spacing:.04em;text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.floating-action:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+}
+.floating-action svg{width:20px;height:20px;fill:currentColor}
+.floating-call{background:var(--orange);color:#0a0a0b}
+.floating-whatsapp{background:#25d366;color:#0a0a0b}
 
 /* ============ FOOTER ============ */
 .footer{
@@ -700,6 +740,10 @@ body.loaded .hero .anim{
   .services-grid{grid-template-columns:1fr}
   .proc-grid{grid-template-columns:1fr 1fr;gap:24px}
   .form-grid{grid-template-columns:1fr}
+  .booking-actions{grid-template-columns:1fr}
+  .floating-actions{right:12px;bottom:12px}
+  .floating-action{width:54px;min-width:54px;height:54px;padding:0}
+  .floating-action span{display:none}
   .stats{gap:12px}
   .stats b{font-size:1.6rem}
   .hero-cta{flex-direction:column;width:100%;max-width:300px}
